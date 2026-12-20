@@ -11,7 +11,6 @@ from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 from .._mlir import ir
 from .._mlir.dialects import arith, gpu
-from ..expr.gpu import SharedAllocator
 from ..expr.meta import capture_user_location, file_location, tracing_context, tracing_option
 from ..expr.numeric import Index, Integer
 from ..expr.typing import Constexpr, as_ir_value
@@ -471,7 +470,7 @@ class KernelLauncher:
 class _KernelEmission:
     function: "KernelFunction"
     name: str
-    shared_allocator: Optional[SharedAllocator] = None
+    shared_allocator: Any = None
 
 
 class KernelFunction:
